@@ -38,3 +38,20 @@ allprojects {
     }
 }
 
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+            ])
+        }))
+        sourceDirectories.setFrom(files(sourceSets.main.java.srcDirs))
+    }
+}
+
+test.finalizedBy jacocoTestReport
